@@ -8,6 +8,10 @@ typedef Database = sqlite.impl.nodejs.SqliteDatabase;
 
 typedef Database = sqlite.impl.cpp.SqliteDatabase;
 
+#elseif (custom_target == go)
+
+typedef Database = sqlite.impl.go.SqliteDatabase;
+
 #elseif sys
 
 typedef Database = sqlite.impl.sys.SqliteDatabase;

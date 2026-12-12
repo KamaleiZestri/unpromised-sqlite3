@@ -20,14 +20,14 @@ switch (db.all("SELECT * FROM Persons;"))
             trace(person.FirstName, person.LastName);
         }
     case Fail(error):
-        trace(result.data.FirstName, result.data.LastName);
+        trace(error.message);
 }
-switch db.get("SELECT * FROM Persons WHERE PersonID = ?", [1]); // use prepared statement
+switch db.get("SELECT * FROM Persons WHERE PersonID = ?", [1]) // use prepared statement
 {
     case Success(result):
         trace(result.data.FirstName, result.data.LastName);
     case Fail(error):
-        trace(result.data.FirstName, result.data.LastName);
+        trace(error.message);
 }
 ```
 
