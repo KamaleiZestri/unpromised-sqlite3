@@ -29,25 +29,18 @@ class SqliteDatabase extends DatabaseBase {
             return Fail(new SqliteError("Error", res.tuple().error.error()));
     }
 
-    public override function exec(sql:String):SqliteOptBool 
+    public override function exec(sql:String):SqliteOptBool
     {
-        sql = prepareSQL(sql);
-        var sqlRes = db.exec(sql);
-
-        if (sqlRes.isOk())
+        switch (run(sql))
         {
-            var res = sqlRes.tuple().result;
-            var result = new SqliteResult(this, true);
-
-            result.lastID = res.lastInsertId().tuple().result.toInt();
-            result.changes = res.rowsAffected().tuple().result.toInt();
-
-            return Success(result);
-        }
-        else
-        {
-            var e = sqlRes.tuple().error;
-            return Fail(new SqliteError("Error", "SQLITE_ERROR: " + e));
+            case Success(result): 
+            {
+                var newRes = new SqliteResult(this,true);
+                newRes.lastID = result.lastID;
+                newRes.changes = result.changes;
+                return Success(newRes);
+            }
+            case Fail(error): return Fail(error);
         }
     }
 
