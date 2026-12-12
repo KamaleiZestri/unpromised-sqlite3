@@ -36,5 +36,5 @@ switch db.get("SELECT * FROM Persons WHERE PersonID = ?", [1]) // use prepared s
 * nodejs - [__sqlite3__](https://www.npmjs.com/package/sqlite3) (`npm install sqlite3`)
 * hxcpp - [__libsqlite3__](https://github.com/core-haxe/libsqlite3) (better than haxe's internal sqlite)
 * sys - haxe's internal sqlite
-* go - [modernc.org/sqlite]() (`go install modernc.org/sqlite@latest`)
+* go - [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite) (`go install modernc.org/sqlite@latest`)
     - In HXML:`-D go-lib=modernc.org/sqlite`
