@@ -14,14 +14,11 @@ import sqlite.SqliteOptions.SqliteOptDyn;
 
 using StringTools;
 
-
 class SqliteDatabase extends DatabaseBase {
     private var db:DB;
 
     public override function open():SqliteOptBool 
     {
-        Sqlite.fdatasyncEnabled();
-
         var res = Sql.open("sqlite", this.filename);
         if (res.isOk())
         {
@@ -213,5 +210,10 @@ class SqliteDatabase extends DatabaseBase {
         }
 
         return res;
+    }
+
+    private function donotcallthis()
+    {
+        var placeholder = Sqlite.fdatasyncEnabled(); //placeholder so sqlite is imported in go
     }
 }
